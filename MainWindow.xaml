@@ -1,0 +1,133 @@
+﻿<Window x:Class="Polyhedron_Viewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Closing="DataWindow_Closing"  
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Polyhedron_Viewer"
+        mc:Ignorable="d"
+        Title="Polyhedron Viewer" Height="520" Width="700" MinHeight="540" MinWidth="700">
+        
+    <DockPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TabControl x:Name="Tab_menu" DockPanel.Dock="Top" SelectionChanged="Tab_menu_SelectionChanged">
+                <TabItem Header="Viewer">
+                    <StackPanel>
+                        <Label FontWeight="Bold">Select Shape:</Label>
+                        <ComboBox Name="cb_v_shape_select" SelectionChanged="cb_v_shape_select_SelectionChanged"></ComboBox>
+                        <Label FontWeight="Bold">Color Preferences:</Label>
+                        <WrapPanel>
+                            <Label Width="82">Prime color:</Label>
+                            <local:ColorPicker_cb x:Name="cb_color_prime" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Label Width="82">Second color:</Label>
+                            <local:ColorPicker_cb x:Name="cb_color_second" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Label Width="82">Points Name:</Label>
+                            <local:ColorPicker_cb x:Name="cb_v_color_name" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Label Width="82">Points Color:</Label>
+                            <local:ColorPicker_cb x:Name="cb_v_color_points" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <Label FontWeight="Bold">Coverd Lines:</Label>
+                        <RadioButton IsChecked="True">straight lines</RadioButton>
+                        <RadioButton>dotted lines</RadioButton>
+                        <Label FontWeight="Bold">Visibility:</Label>
+                        <CheckBox IsChecked="True" IsEnabled="False">coverd lines</CheckBox>
+                        <CheckBox Name="cb_points_visibility" Click="cb_points_visibility_Click">points</CheckBox>
+                        <CheckBox Name="cb_point_names_visibility" Click="cb_point_names_visibility_Click">point names</CheckBox>
+                        <Label FontWeight="Bold">ANIMATION</Label>
+                        <Label>Rotation Speed:</Label>
+                        <WrapPanel>
+                            <Label>x:</Label>
+                            
+                            <local:NumericUpDown x:Name="r_speed_x" Margin="0,5,5,0" />
+                            <Label>y:</Label>
+                            <local:NumericUpDown x:Name="r_speed_y" Margin="0,5,5,0" />
+                            <Label>z:</Label>
+                            <local:NumericUpDown x:Name="r_speed_z" Margin="0,5,5,0" />
+                        </WrapPanel>
+                        <Button Click="Button_Click">start/stop</Button>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="Editor">
+                    <StackPanel>
+                        <WrapPanel>
+                            <Label FontWeight="Bold">Shape Name:</Label>
+                            <TextBox Name="tb_ShapeName" Margin="0,5" MinWidth="100" TextChanged="TextBox_TextChanged"></TextBox>
+                        </WrapPanel>
+                        <Label FontWeight="Bold">Add Vertex:</Label>
+                        <WrapPanel>
+                            <Label>x:</Label>
+                            <TextBox Name="tb_vertex_x" Width="26" Margin="0,5,5,5"/>
+                            <Label>y:</Label>
+                            <TextBox Name="tb_vertex_y" Width="26" Margin="0,5,5,5"/>
+                            <Label>z:</Label>
+                            <TextBox Name="tb_vertex_z" Width="26" Margin="0,5,5,5"/>
+                            <Button Name="bt_vertex_add" Margin="10,5,5,5" Click="bt_vertex_add_Click">Add</Button>
+                        </WrapPanel>
+                        <Label FontWeight="Bold">Remove Vertex:</Label>
+                        <WrapPanel>
+                            <Label Width="80">Point name:</Label>
+                            <ComboBox Name="cb_point_remove" Margin="0,2,15,5" DropDownOpened="cb_point_remove_DropDownOpened" />
+                            <Button Name="btn_point_remove" Margin="0,5" Click="btn_point_remove_Click">Remove</Button>
+                        </WrapPanel>
+                        <Label FontWeight="Bold">Add/Remove Edge:</Label>
+                        <WrapPanel>
+                            <Label Width="55">Vertex 1:</Label>
+                            <ComboBox Name="cb_vertex1" Margin="0,2,15,5" DropDownOpened="cb_vertex1_DropDownOpened"></ComboBox>
+                            <Button Name="btn_edge_add" Margin="10,5,5,5" Click="btn_edge_add_Click">Add</Button>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Label Width="55">Vertex 2:</Label>
+                            <ComboBox Name="cb_vertex2" Margin="0,2,15,5" DropDownOpened="cb_vertex2_DropDownOpened"></ComboBox>
+                            <Button Name="btn_edge_remove" Margin="0,5" Click="btn_edge_remove_Click">Remove</Button>
+                        </WrapPanel>
+                        <Label FontWeight="Bold">Color Preferences:</Label>
+                        <WrapPanel>
+                            <Label Width="92">Selection color:</Label>
+                            <local:ColorPicker_cb x:Name="cb_color_select" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Label Width="92">Point Names:</Label>
+                            <local:ColorPicker_cb x:Name="cb_e_color_name" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Label Width="92">Points Color:</Label>
+                            <local:ColorPicker_cb x:Name="cb_e_color_points" Margin="0,2,5,5"/>
+                        </WrapPanel>
+                        <Button Name="btn_SaveToDB" Margin="5,5,5,0" Click="btn_SaveToDB_Click" >Save to Database</Button>
+                        <Button Margin="5,5,5,5" Name="btn_clear_shape" Click="btn_clear_shape_Click">Clear Shape</Button>
+                        <Label FontWeight="Bold">Select Shape:</Label>
+                        <ComboBox Name="cb_e_shape_select" Margin="5,5,5,0" SelectionChanged="cb_e_shape_select_SelectionChanged"></ComboBox>
+                        <Button Name="btn_DeleteFromDB" Margin="5" Click="btn_DeleteFromDB_Click">Delete from Database</Button>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="Settings">
+                    <StackPanel>
+                        <CheckBox Name="cb_SelectNames" Margin="0,7,0,0" >Select names</CheckBox>
+                        <RadioButton Name="cb_SquarePoints" Margin="0,7,0,0" >Square points</RadioButton>
+                        <RadioButton IsChecked="True" Name="cb_DiamandPoints">Diamand points</RadioButton>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="Help"/>
+            </TabControl>
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"/>
+            <Canvas Grid.Column="2" Name="canvas" Background="Transparent"
+                       MouseLeftButtonDown="canvas_MouseLeftButtonDown"
+                       MouseLeftButtonUp="canvas_MouseLeftButtonUp"
+                       MouseRightButtonDown="canvas_MouseRightButtonDown"
+                       MouseRightButtonUp="canvas_MouseRightButtonUp"
+                       MouseWheel="canvas_MouseWheel" MouseDown="canvas_MouseDown" MouseUp="canvas_MouseUp">
+            </Canvas>
+        </Grid>
+    </DockPanel>
+</Window>
